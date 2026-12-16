@@ -5,14 +5,31 @@ function Auth() {
   const [user, setUser] = useState(null);
 
   function login() {
-    if (username.trim() === "") return;
+    if (!username.trim()) return;
 
-    setUser({ name: username.trim() });
+    setUser({
+      name: username.trim(),
+      email: ""
+    });
+
     setUsername("");
   }
 
   function logout() {
     setUser(null);
+  }
+
+  function editProfile() {
+    const name = prompt("Enter your name:", user.name);
+    if (!name?.trim()) return;
+
+    const email = prompt("Enter your email:", user.email);
+    if (email === null) return;
+
+    setUser({
+      name: name.trim(),
+      email: email.trim()
+    });
   }
 
   return (
@@ -21,7 +38,10 @@ function Auth() {
 
       {user ? (
         <div>
-          <p>Welcome, {user.name}</p>
+          <p>Name: {user.name}</p>
+          <p>Email: {user.email || "Not provided"}</p>
+
+          <button onClick={editProfile}>Edit Profile</button>
           <button onClick={logout}>Logout</button>
         </div>
       ) : (

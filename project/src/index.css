@@ -143,3 +143,47 @@ fieldset > div > div > button:last-child {
   background: #10b981;
   height: 100%;
 }
+body {
+  background: #f5f5f5;
+  color: #171717;
+}
+
+h1, h2, p {
+  color: #171717;
+}
+
+section, fieldset {
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+}
+
+.total, .completed, .pending {
+  background: #f5f5f5;
+  color: #171717;
+}
+
+.stat-card strong,
+.stat-card p {
+  color: #171717;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+}
+
+fieldset > div > div,
+fieldset > div > div:has(input:checked) {
+  background: #fafafa;
+  color: #171717;
+}
+
+fieldset > div > div > button:last-child {
+  background: #f5f5f5;
+  color: #dc2626;
+}
+
+input[type="checkbox"] {
+  accent-color: #2563eb;
+}
