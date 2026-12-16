@@ -12,8 +12,8 @@ let users = [
     id: "u-1",
     username: "student",
     password: "123",
-    name: "Alex Student",
-    email: "alex@university.edu"
+    name: "Student",
+    email: "student@aitu.edu"
   }
 ];
 
@@ -22,6 +22,12 @@ let tasks = [
   { id: "t-2", userId: "u-1", title: "Learn Express", completed: false },
   { id: "t-3", userId: "u-1", title: "Complete Assignment 1", completed: false }
 ];
+
+function toSafeUser(user) {
+  const copy = { ...user };
+  delete copy.password;
+  return copy;
+}
 
 // REGISTER
 app.post('/api/auth/register', (req, res) => {
@@ -48,8 +54,7 @@ app.post('/api/auth/register', (req, res) => {
   };
 
   users.push(newUser);
-  const { password: _, ...safeUser } = newUser;
-  res.status(201).json(safeUser);
+  res.status(201).json(toSafeUser(newUser));
 });
 
 // LOGIN
@@ -70,8 +75,7 @@ app.post('/api/auth/login', (req, res) => {
     return res.status(401).json({ error: "Invalid username or password" });
   }
 
-  const { password: _, ...safeUser } = user;
-  res.json(safeUser);
+  res.json(toSafeUser(user));
 });
 
 // UPDATE PROFILE
@@ -95,11 +99,10 @@ app.patch('/api/auth/profile/:id', (req, res) => {
   if (name !== undefined) user.name = name.trim();
   if (email !== undefined) user.email = email.trim();
 
-  const { password: _, ...safeUser } = user;
-  res.json(safeUser);
+  res.json(toSafeUser(user));
 });
 
-// READ USER TASKS
+// READ TASKS
 app.get('/api/tasks', (req, res) => {
   const { userId } = req.query;
 
@@ -111,7 +114,7 @@ app.get('/api/tasks', (req, res) => {
   res.json(userTasks);
 });
 
-// CREATE TASK FOR USER
+// CREATE TASK
 app.post('/api/tasks', (req, res) => {
   const { title, userId } = req.body;
 
@@ -134,7 +137,7 @@ app.post('/api/tasks', (req, res) => {
   res.status(201).json(task);
 });
 
-// UPDATE USER TASK
+// UPDATE TASK
 app.patch('/api/tasks/:id', (req, res) => {
   const { title, completed, userId } = req.body;
   const task = tasks.find(
@@ -159,7 +162,7 @@ app.patch('/api/tasks/:id', (req, res) => {
   res.json(task);
 });
 
-// DELETE USER TASK
+// DELETE TASK
 app.delete('/api/tasks/:id', (req, res) => {
   const { userId } = req.query;
   const index = tasks.findIndex(

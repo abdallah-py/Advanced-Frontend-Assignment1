@@ -139,7 +139,7 @@ function Auth() {
                 className="input-field input-grow"
                 value={username}
                 onChange={e => setUsername(e.target.value)}
-                placeholder="Username (e.g. student)"
+                placeholder="Username"
                 required
               />
               <input
@@ -147,7 +147,7 @@ function Auth() {
                 type="password"
                 value={password}
                 onChange={e => setPassword(e.target.value)}
-                placeholder="Password (e.g. 123)"
+                placeholder="Password"
                 required
               />
               {isRegisterMode && (

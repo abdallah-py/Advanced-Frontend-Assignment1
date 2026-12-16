@@ -5,7 +5,7 @@ import {
   updateUserProfile
 } from '../../services/authApi';
 
-const STORAGE_KEY = "task_manager_user";
+const STORAGE_KEY = "app_user";
 
 function useAuth() {
   const [user, setUser] = useState(() => {

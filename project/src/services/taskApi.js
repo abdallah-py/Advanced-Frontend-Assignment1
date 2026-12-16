@@ -14,7 +14,7 @@ async function request(url, options) {
 }
 
 export function getTasks(userId) {
-  return request(`${API_URL}?userId=${encodeURIComponent(userId)}`);
+  return request(`${API_URL}?userId=${userId}`);
 }
 
 export function createTask(title, userId) {
@@ -34,7 +34,7 @@ export function updateTask(id, changes, userId) {
 }
 
 export function removeTask(id, userId) {
-  return request(`${API_URL}/${id}?userId=${encodeURIComponent(userId)}`, {
+  return request(`${API_URL}/${id}?userId=${userId}`, {
     method: 'DELETE'
   });
 }

@@ -3,7 +3,7 @@ import Task from './Task';
 function TaskList({ tasks, onDelete, onEdit, onToggle }) {
   if (tasks.length === 0) {
     return (
-      <p className="muted-text" style={{ marginTop: "16px" }}>
+      <p className="empty-message">
         No tasks yet. Add one above to get started.
       </p>
     );

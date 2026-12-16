@@ -15,37 +15,30 @@ function useTasks() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (!user?.id) {
+    if (!user) {
       setTasks([]);
       setError(null);
-      setLoading(false);
       return;
     }
-
-    let ignore = false;
 
     async function loadTasks() {
       setLoading(true);
       setError(null);
       try {
         const data = await getTasks(user.id);
-        if (!ignore) setTasks(data);
+        setTasks(data);
       } catch (err) {
-        if (!ignore) setError(err.message);
+        setError(err.message);
       } finally {
-        if (!ignore) setLoading(false);
+        setLoading(false);
       }
     }
 
     loadTasks();
-
-    return () => {
-      ignore = true;
-    };
-  }, [user?.id]);
+  }, [user]);
 
   async function addTask(title) {
-    if (!user?.id) return false;
+    if (!user) return false;
     return performAction(async () => {
       const task = await createTask(title, user.id);
       setTasks(previous => [...previous, task]);
@@ -53,7 +46,7 @@ function useTasks() {
   }
 
   async function deleteTask(id) {
-    if (!user?.id) return false;
+    if (!user) return false;
     return performAction(async () => {
       await removeTask(id, user.id);
       setTasks(previous => previous.filter(task => task.id !== id));
@@ -61,7 +54,7 @@ function useTasks() {
   }
 
   async function editTask(id, newTitle) {
-    if (!user?.id) return false;
+    if (!user) return false;
     return performAction(async () => {
       const updated = await updateTask(id, { title: newTitle }, user.id);
       setTasks(previous =>
@@ -71,7 +64,7 @@ function useTasks() {
   }
 
   async function toggleTask(id) {
-    if (!user?.id) return false;
+    if (!user) return false;
     const task = tasks.find(t => t.id === id);
     if (!task) return false;
 
