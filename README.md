@@ -28,6 +28,68 @@ The application uses feature-based architecture,
 the Container/Presenter pattern, custom hooks,
 Context API and a separate data access layer.
 
+```mermaid
+flowchart TD
+    subgraph Root["1. Application Entry"]
+        HTML["index.html & main.jsx"] --> App["App.jsx (Root Layout)"]
+    end
+
+    subgraph Context["2. Global State & Dependency Injection (src/context/)"]
+        App --> AuthProv["AuthProvider.jsx"]
+        App --> TaskProv["TaskProvider.jsx"]
+        AuthProv -.->|provides| AuthCtx(("AuthContext.jsx"))
+        TaskProv -.->|provides| TaskCtx(("TaskContext.jsx"))
+    end
+
+    subgraph Features["3. Feature Modules & Shared UI"]
+        App --> Header["Header.jsx (Shared UI)"]
+
+        subgraph AuthFeat["Feature: Auth (src/features/auth/)"]
+            AuthUI["Auth.jsx (Login & Profile UI)"]
+        end
+
+        subgraph DashFeat["Feature: Dashboard (src/features/dashboard/)"]
+            DashUI["Dashboard.jsx (Stats & Progress UI)"]
+        end
+
+        subgraph TaskFeat["Feature: Tasks - Container/Presenter (src/features/tasks/)"]
+            TaskCont["TaskContainer.jsx (Container)"]
+            TaskList["TaskList.jsx (List Presenter)"]
+            TaskItem["Task.jsx (Item Presenter)"]
+            TaskCont -->|props & callbacks| TaskList
+            TaskList -->|props & callbacks| TaskItem
+        end
+    end
+
+    AuthCtx -->|user, login, logout, updateProfile| AuthUI
+    AuthCtx -->|user name| DashUI
+    TaskCtx -->|tasks, loading, error| DashUI
+    TaskCtx -->|tasks, CRUD methods, busy| TaskCont
+
+    subgraph Hooks["4. Business Logic Layer (Custom Hooks)"]
+        useAuth["useAuth.js (Session, busy, error, localStorage)"]
+        useTasks["useTasks.js (CRUD state, loading, busy, error)"]
+    end
+
+    AuthProv -->|executes| useAuth
+    TaskProv -->|executes| useTasks
+
+    subgraph Services["5. Data Access Layer (src/services/)"]
+        authApi["authApi.js (fetch /api/auth)"]
+        taskApi["taskApi.js (fetch /api/tasks)"]
+    end
+
+    useAuth -->|calls| authApi
+    useTasks -->|calls| taskApi
+
+    subgraph Backend["6. Backend REST API (backend/)"]
+        Server["server.js (Express Port 3000 + In-Memory Store)"]
+    end
+
+    authApi <-->|HTTP / JSON| Server
+    taskApi <-->|HTTP / JSON| Server
+```
+
 ## Installation
 
 Install frontend dependencies:
