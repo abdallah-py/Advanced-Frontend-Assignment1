@@ -122,16 +122,23 @@ npm run dev
 
 Frontend: http://localhost:5173
 
-Backend: http://localhost:3000/api/tasks
+Backend: http://localhost:3000
+
+- You can login with the preregistered credentials:
+    - username: `student`
+    - password: `123`
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | /api/tasks | Retrieve tasks |
-| POST | /api/tasks | Create a task |
-| PATCH | /api/tasks/:id | Update a task |
-| DELETE | /api/tasks/:id | Delete a task |
+| :--- | :--- | :--- |
+| `POST` | `/api/auth/register` | Register a new user account |
+| `POST` | `/api/auth/login` | Authenticate an existing user |
+| `PATCH` | `/api/auth/profile/:id` | Update user name and email |
+| `GET` | `/api/tasks?userId=:id` | Retrieve all tasks for a user |
+| `POST` | `/api/tasks` | Create a new task for a user |
+| `PATCH` | `/api/tasks/:id` | Update a task's title or completion status |
+| `DELETE` | `/api/tasks/:id?userId=:id` | Delete a user's task |
 
 ## Limitations
 
