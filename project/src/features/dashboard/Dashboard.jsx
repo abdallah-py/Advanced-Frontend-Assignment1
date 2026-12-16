@@ -1,8 +1,10 @@
 import { useContext } from 'react';
 import { TaskContext } from '../../context/TaskContext';
+import { AuthContext } from '../../context/AuthContext';
 
 function Dashboard() {
   const { tasks, loading, error } = useContext(TaskContext);
+  const { user } = useContext(AuthContext) || {};
 
   const total = tasks.length;
   const completed = tasks.filter(task => task.completed).length;
@@ -19,10 +21,9 @@ function Dashboard() {
 
   return (
     <section>
-      <h2>Dashboard</h2>
+      <h2>{user ? `${user.name}'s Dashboard` : "Dashboard (Guest Mode)"}</h2>
 
       <div className="stats-grid">
-
         <div className="stat-card total">
           <p>Total Tasks</p>
           <strong>{total}</strong>
@@ -37,7 +38,6 @@ function Dashboard() {
           <p>Pending</p>
           <strong>{pending}</strong>
         </div>
-
       </div>
 
       <div className="progress-info">
