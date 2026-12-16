@@ -16,7 +16,8 @@ function TaskContainer() {
     busy
   } = useContext(TaskContext);
 
-  async function handleAdd() {
+  async function handleAdd(e) {
+    e.preventDefault();
     if (!title.trim()) return;
 
     const success = await addTask(title.trim());
@@ -24,20 +25,31 @@ function TaskContainer() {
     if (success) setTitle("");
   }
 
-  if (loading) return <p>Loading tasks...</p>;
+  if (loading) {
+    return (
+      <section className="card">
+        <p className="muted-text">Loading tasks...</p>
+      </section>
+    );
+  }
 
   return (
-    <div>
-      {error && <p>Error: {error}</p>}
+    <section className="card">
+      <h2 className="card-title">Tasks</h2>
+      {error && <div className="error-banner">Error: {error}</div>}
 
-      <fieldset disabled={busy}>
-        <input
-          value={title}
-          onChange={e => setTitle(e.target.value)}
-          placeholder="Enter task name"
-        />
-
-        <button onClick={handleAdd}>Add Task</button>
+      <fieldset disabled={busy} className="clean-fieldset">
+        <form onSubmit={handleAdd} className="form-row">
+          <input
+            className="input-field input-grow"
+            value={title}
+            onChange={e => setTitle(e.target.value)}
+            placeholder="Enter a new task..."
+          />
+          <button type="submit" className="btn btn-primary">
+            Add Task
+          </button>
+        </form>
 
         <TaskList
           tasks={tasks}
@@ -46,7 +58,7 @@ function TaskContainer() {
           onToggle={toggleTask}
         />
       </fieldset>
-    </div>
+    </section>
   );
 }
 

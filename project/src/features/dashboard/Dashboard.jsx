@@ -14,27 +14,40 @@ function Dashboard() {
     ? Math.round((completed / total) * 100)
     : 0;
 
-  if (loading) return <section>Loading dashboard...</section>;
+  if (loading) {
+    return (
+      <section className="card">
+        <p className="muted-text">Loading dashboard...</p>
+      </section>
+    );
+  }
+
   if (error && total === 0) {
-    return <section>Task statistics unavailable.</section>;
+    return (
+      <section className="card">
+        <p className="muted-text">Task statistics unavailable.</p>
+      </section>
+    );
   }
 
   return (
-    <section>
-      <h2>{user ? `${user.name}'s Dashboard` : "Dashboard (Guest Mode)"}</h2>
+    <section className="card">
+      <h2 className="card-title">
+        {user ? `${user.name}'s Dashboard` : "Dashboard"}
+      </h2>
 
       <div className="stats-grid">
-        <div className="stat-card total">
+        <div className="stat-card">
           <p>Total Tasks</p>
           <strong>{total}</strong>
         </div>
 
-        <div className="stat-card completed">
+        <div className="stat-card">
           <p>Completed</p>
           <strong>{completed}</strong>
         </div>
 
-        <div className="stat-card pending">
+        <div className="stat-card">
           <p>Pending</p>
           <strong>{pending}</strong>
         </div>

@@ -1,8 +1,8 @@
 function Header() {
   return (
-    <header>
+    <header className="app-header">
       <h1>Task Manager</h1>
-      <p>Manage your daily tasks.</p>
+      <p>Organize and track your daily tasks.</p>
     </header>
   );
 }

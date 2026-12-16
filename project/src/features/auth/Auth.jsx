@@ -67,53 +67,83 @@ function Auth() {
   }
 
   return (
-    <section>
-      <h2>Account</h2>
-      {error && <p style={{ color: "#dc2626" }}>Error: {error}</p>}
+    <section className="card">
+      <h2 className="card-title">Account</h2>
+      {error && <div className="error-banner">{error}</div>}
 
       {user ? (
         isEditing ? (
           <form onSubmit={handleProfileSave}>
-            <fieldset disabled={busy} style={{ border: "none", padding: 0, margin: 0 }}>
-              <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginBottom: "10px" }}>
+            <fieldset disabled={busy} className="clean-fieldset">
+              <div className="form-row">
                 <input
+                  className="input-field input-grow"
                   value={editName}
                   onChange={e => setEditName(e.target.value)}
                   placeholder="Full name"
                   required
                 />
                 <input
+                  className="input-field input-grow"
                   type="email"
                   value={editEmail}
                   onChange={e => setEditEmail(e.target.value)}
                   placeholder="Email address"
                 />
               </div>
-              <button type="submit">Save Profile</button>
-              <button type="button" onClick={() => setIsEditing(false)}>
-                Cancel
-              </button>
+              <div className="button-group">
+                <button type="submit" className="btn btn-primary">
+                  Save Profile
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() => setIsEditing(false)}
+                >
+                  Cancel
+                </button>
+              </div>
             </fieldset>
           </form>
         ) : (
           <div>
-            <p><strong>Name:</strong> {user.name} (@{user.username})</p>
-            <p><strong>Email:</strong> {user.email || "Not provided"}</p>
-            <button onClick={startEditing}>Edit Profile</button>
-            <button onClick={logout}>Logout</button>
+            <div className="profile-details">
+              <div className="profile-item">
+                <span className="profile-label">Name</span>
+                <span className="profile-value">
+                  {user.name} (@{user.username})
+                </span>
+              </div>
+              <div className="profile-item">
+                <span className="profile-label">Email</span>
+                <span className="profile-value">
+                  {user.email || "Not provided"}
+                </span>
+              </div>
+            </div>
+            <div className="button-group">
+              <button className="btn btn-secondary" onClick={startEditing}>
+                Edit Profile
+              </button>
+              <button className="btn btn-danger" onClick={logout}>
+                Logout
+              </button>
+            </div>
           </div>
         )
       ) : (
         <form onSubmit={handleAuthSubmit}>
-          <fieldset disabled={busy} style={{ border: "none", padding: 0, margin: 0 }}>
-            <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginBottom: "10px" }}>
+          <fieldset disabled={busy} className="clean-fieldset">
+            <div className="form-row">
               <input
+                className="input-field input-grow"
                 value={username}
                 onChange={e => setUsername(e.target.value)}
                 placeholder="Username (e.g. student)"
                 required
               />
               <input
+                className="input-field input-grow"
                 type="password"
                 value={password}
                 onChange={e => setPassword(e.target.value)}
@@ -123,12 +153,14 @@ function Auth() {
               {isRegisterMode && (
                 <>
                   <input
+                    className="input-field input-grow"
                     value={name}
                     onChange={e => setName(e.target.value)}
                     placeholder="Display Name"
                     required
                   />
                   <input
+                    className="input-field input-grow"
                     type="email"
                     value={email}
                     onChange={e => setEmail(e.target.value)}
@@ -138,12 +170,18 @@ function Auth() {
               )}
             </div>
 
-            <button type="submit">
-              {isRegisterMode ? "Create Account" : "Login"}
-            </button>
-            <button type="button" onClick={toggleMode}>
-              {isRegisterMode ? "Back to Login" : "Register New Account"}
-            </button>
+            <div className="button-group">
+              <button type="submit" className="btn btn-primary">
+                {isRegisterMode ? "Create Account" : "Login"}
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={toggleMode}
+              >
+                {isRegisterMode ? "Back to Login" : "Register New Account"}
+              </button>
+            </div>
           </fieldset>
         </form>
       )}
