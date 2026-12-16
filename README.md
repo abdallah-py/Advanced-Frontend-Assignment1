@@ -1,13 +1,14 @@
 # Task Manager
 
-A modular task management application developed using React,
-Node.js and Express.js.
+Task Manager is a single-page application that allows users to manage daily tasks, view task statistics, and use basic account and profile functionality.
+
+The frontend is developed using React and Vite. The backend uses Node.js and Express.js to provide a REST API for task operations.
 
 ## Features
 
 - Task creation, editing, completion and deletion
 - Dashboard with task statistics
-- Simulated login and profile management
+- Login and profile management
 - Global state management using Context API
 - REST API integration
 - Asynchronous loading and error handling
@@ -73,5 +74,4 @@ Backend: http://localhost:3000/api/tasks
 ## Limitations
 
 Tasks are stored in server memory and reset when
-the backend restarts. Authentication is simulated
-and does not verify user credentials.
+the backend restarts.
