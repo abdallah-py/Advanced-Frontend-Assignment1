@@ -18,9 +18,9 @@ let users = [
 ];
 
 let tasks = [
-  { id: 1, title: "Study React", completed: false },
-  { id: 2, title: "Learn Express", completed: false },
-  { id: 3, title: "Complete Assignment 1", completed: false }
+  { id: "t-1", userId: "u-1", title: "Study React", completed: false },
+  { id: "t-2", userId: "u-1", title: "Learn Express", completed: false },
+  { id: "t-3", userId: "u-1", title: "Complete Assignment 1", completed: false }
 ];
 
 // REGISTER
@@ -99,14 +99,25 @@ app.patch('/api/auth/profile/:id', (req, res) => {
   res.json(safeUser);
 });
 
-// READ TASKS
+// READ USER TASKS
 app.get('/api/tasks', (req, res) => {
-  res.json(tasks);
+  const { userId } = req.query;
+
+  if (!userId) {
+    return res.status(400).json({ error: "userId is required" });
+  }
+
+  const userTasks = tasks.filter(t => String(t.userId) === String(userId));
+  res.json(userTasks);
 });
 
-// CREATE TASK
+// CREATE TASK FOR USER
 app.post('/api/tasks', (req, res) => {
-  const { title } = req.body;
+  const { title, userId } = req.body;
+
+  if (!userId) {
+    return res.status(400).json({ error: "userId is required" });
+  }
 
   if (typeof title !== 'string' || !title.trim()) {
     return res.status(400).json({ error: "Title is required" });
@@ -114,6 +125,7 @@ app.post('/api/tasks', (req, res) => {
 
   const task = {
     id: randomUUID(),
+    userId: String(userId),
     title: title.trim(),
     completed: false
   };
@@ -122,23 +134,22 @@ app.post('/api/tasks', (req, res) => {
   res.status(201).json(task);
 });
 
-// UPDATE TASK
+// UPDATE USER TASK
 app.patch('/api/tasks/:id', (req, res) => {
-  const task = tasks.find(t => String(t.id) === req.params.id);
+  const { title, completed, userId } = req.body;
+  const task = tasks.find(
+    t => String(t.id) === req.params.id && (!userId || String(t.userId) === String(userId))
+  );
 
   if (!task) {
     return res.status(404).json({ error: "Task not found" });
   }
 
-  const { title, completed } = req.body;
-
-  if (title !== undefined &&
-      (typeof title !== 'string' || !title.trim())) {
+  if (title !== undefined && (typeof title !== 'string' || !title.trim())) {
     return res.status(400).json({ error: "Invalid title" });
   }
 
-  if (completed !== undefined &&
-      typeof completed !== 'boolean') {
+  if (completed !== undefined && typeof completed !== 'boolean') {
     return res.status(400).json({ error: "Invalid status" });
   }
 
@@ -148,10 +159,11 @@ app.patch('/api/tasks/:id', (req, res) => {
   res.json(task);
 });
 
-// DELETE TASK
+// DELETE USER TASK
 app.delete('/api/tasks/:id', (req, res) => {
+  const { userId } = req.query;
   const index = tasks.findIndex(
-    t => String(t.id) === req.params.id
+    t => String(t.id) === req.params.id && (!userId || String(t.userId) === String(userId))
   );
 
   if (index === -1) {

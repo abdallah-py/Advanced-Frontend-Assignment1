@@ -1,9 +1,11 @@
 import { useState, useContext } from 'react';
 import { TaskContext } from '../../context/TaskContext';
+import { AuthContext } from '../../context/AuthContext';
 import TaskList from './TaskList';
 
 function TaskContainer() {
   const [title, setTitle] = useState("");
+  const { user } = useContext(AuthContext) || {};
 
   const {
     tasks,
@@ -15,6 +17,15 @@ function TaskContainer() {
     error,
     busy
   } = useContext(TaskContext);
+
+  if (!user) {
+    return (
+      <section className="card">
+        <h2 className="card-title">Tasks</h2>
+        <p className="muted-text">Please log in above to view and manage your tasks.</p>
+      </section>
+    );
+  }
 
   async function handleAdd(e) {
     e.preventDefault();
@@ -28,6 +39,7 @@ function TaskContainer() {
   if (loading) {
     return (
       <section className="card">
+        <h2 className="card-title">Tasks</h2>
         <p className="muted-text">Loading tasks...</p>
       </section>
     );

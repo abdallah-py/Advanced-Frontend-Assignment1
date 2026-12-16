@@ -6,6 +6,15 @@ function Dashboard() {
   const { tasks, loading, error } = useContext(TaskContext);
   const { user } = useContext(AuthContext) || {};
 
+  if (!user) {
+    return (
+      <section className="card">
+        <h2 className="card-title">Dashboard</h2>
+        <p className="muted-text">Log in to view your task statistics.</p>
+      </section>
+    );
+  }
+
   const total = tasks.length;
   const completed = tasks.filter(task => task.completed).length;
   const pending = total - completed;
@@ -17,6 +26,7 @@ function Dashboard() {
   if (loading) {
     return (
       <section className="card">
+        <h2 className="card-title">{user.name}'s Dashboard</h2>
         <p className="muted-text">Loading dashboard...</p>
       </section>
     );
@@ -25,6 +35,7 @@ function Dashboard() {
   if (error && total === 0) {
     return (
       <section className="card">
+        <h2 className="card-title">{user.name}'s Dashboard</h2>
         <p className="muted-text">Task statistics unavailable.</p>
       </section>
     );
@@ -32,9 +43,7 @@ function Dashboard() {
 
   return (
     <section className="card">
-      <h2 className="card-title">
-        {user ? `${user.name}'s Dashboard` : "Dashboard"}
-      </h2>
+      <h2 className="card-title">{user.name}'s Dashboard</h2>
 
       <div className="stats-grid">
         <div className="stat-card">
